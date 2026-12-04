@@ -5,56 +5,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Screwdom">
-<meta name="theme-color" content="#0e1526">
+<meta name="theme-color" content="#eef2f6">
 <title>Screwdom</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0e1526;color:#fff;
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#eef2f6;color:#22303f;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
   #game{position:fixed;inset:0;display:block;width:100%;height:100%}
-  .top{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 8px) 12px 0;
-    display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:2}
-  .pill{background:rgba(8,14,26,.75);border:1px solid rgba(255,255,255,.12);border-radius:12px;
-    padding:6px 11px;font-size:13px;font-weight:800;letter-spacing:.04em;backdrop-filter:blur(8px)}
-  .pill small{display:block;font-size:9px;opacity:.5;letter-spacing:.12em;text-transform:uppercase}
+  .playnow{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 26px);z-index:4;
+    background:linear-gradient(180deg,#9be34f,#5fbf22);color:#fff;border:0;border-radius:18px;
+    padding:16px 22px;font-size:21px;font-weight:900;letter-spacing:.01em;
+    text-shadow:0 2px 0 rgba(0,0,0,.18);
+    box-shadow:0 10px 20px rgba(69,150,20,.35),inset 0 -4px 0 rgba(0,0,0,.12);
+    transform:rotate(-7deg)}
+  .playnow:active{transform:rotate(-7deg) scale(.95)}
   .overlay{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:28px;background:radial-gradient(circle at 50% 35%,rgba(74,168,255,.18),rgba(10,16,28,.97) 62%)}
+    text-align:center;padding:26px;background:rgba(233,238,244,.94);backdrop-filter:blur(6px)}
   .overlay.hidden{display:none}
-  .overlay h1{margin:0;font-size:40px;letter-spacing:-.02em;font-weight:900}
-  .overlay p{margin:9px 0;max-width:330px;font-size:15px;line-height:1.45;color:#c3cde0}
-  .overlay .small{font-size:12.5px;color:#8b98ad}
-  .btn{margin-top:18px;background:linear-gradient(180deg,#54b6ff,#2c8ce0);color:#04203a;border:0;border-radius:16px;
-    padding:16px 38px;font-size:17px;font-weight:900;letter-spacing:.02em;box-shadow:0 10px 26px rgba(44,140,224,.35)}
+  .card{background:#fff;border-radius:26px;padding:26px 22px;max-width:340px;width:100%;
+    box-shadow:0 18px 40px rgba(30,55,80,.14)}
+  .overlay h1{margin:0;font-size:38px;letter-spacing:-.02em;font-weight:900;color:#1d2b3a}
+  .overlay h1 b{color:#5fbf22}
+  .overlay p{margin:9px 0;font-size:15px;line-height:1.45;color:#4a5b6d}
+  .overlay .small{font-size:12.5px;color:#8293a6}
+  .btn{margin-top:18px;background:linear-gradient(180deg,#9be34f,#5fbf22);color:#fff;border:0;border-radius:16px;
+    padding:15px 36px;font-size:17px;font-weight:900;letter-spacing:.02em;text-shadow:0 2px 0 rgba(0,0,0,.16);
+    box-shadow:0 10px 22px rgba(69,150,20,.3),inset 0 -4px 0 rgba(0,0,0,.12)}
   .btn:active{transform:scale(.97)}
-  .big{font-size:34px;font-weight:900;margin:6px 0}
+  .big{font-size:30px;font-weight:900;margin:4px 0;color:#1d2b3a}
 </style>
 </head>
 <body>
 <canvas id="game"></canvas>
-
-<div class="top">
-  <div class="pill"><small>niveau</small><span id="lvl">1</span></div>
-  <div class="pill"><small>vis</small><span id="count">0/0</span></div>
-</div>
+<button class="playnow" id="playNow">PlayNow</button>
 
 <div class="overlay" id="start">
-  <h1>Screw<b style="color:#4aa8ff">dom</b></h1>
-  <p>Touchez une vis pour la dévisser et rangez-la dans une boîte de sa couleur.</p>
-  <p class="small">Chaque boîte prend 3 vis. Si aucune boîte ne correspond, la vis va au bac de 4 places. Bac plein, niveau perdu.</p>
-  <button class="btn" id="playBtn">JOUER</button>
+  <div class="card">
+    <h1>Screw<b>dom</b></h1>
+    <p>Touchez une vis pour la dévisser et rangez-la dans une boîte de sa couleur.</p>
+    <p class="small">Chaque boîte prend 4 vis. Si aucune boîte ne correspond, la vis va au bac de 4 places. Bac plein, niveau perdu.</p>
+    <button class="btn" id="playBtn">JOUER</button>
+  </div>
 </div>
 
 <div class="overlay hidden" id="end">
-  <div class="big" id="endTitle">Bac plein</div>
-  <p id="endMsg">Le bac est plein et aucune boîte ne prend cette couleur.</p>
-  <button class="btn" id="againBtn">RÉESSAYER</button>
+  <div class="card">
+    <div class="big">Bac plein</div>
+    <p>Les 4 places du bac sont prises et aucune boîte ne prend cette couleur.</p>
+    <button class="btn" id="againBtn">RÉESSAYER</button>
+  </div>
 </div>
 
 <div class="overlay hidden" id="win">
-  <div class="big" id="winTitle">Objet démonté !</div>
-  <p class="small" id="winMsg">Niveau 1 terminé</p>
-  <button class="btn" id="nextBtn">NIVEAU SUIVANT</button>
+  <div class="card">
+    <div class="big">Objet démonté !</div>
+    <p class="small" id="winMsg">Niveau 1 terminé</p>
+    <button class="btn" id="nextBtn">NIVEAU SUIVANT</button>
+  </div>
 </div>
 
 <script>
@@ -66,38 +74,22 @@
   var W = 0, H = 0, DPR = 1;
 
   var COLORS = {
-    red:    { main: '#ff5d5d', dark: '#c03535' },
-    blue:   { main: '#4aa8ff', dark: '#2a72bd' },
-    green:  { main: '#38d39f', dark: '#1d9a71' },
-    yellow: { main: '#ffc93c', dark: '#c79413' },
-    purple: { main: '#b07bff', dark: '#7b4bc4' }
+    red:    { main: '#ff5a5a', dark: '#c53030', light: '#ffb3b3' },
+    blue:   { main: '#3f9bff', dark: '#2a6fc0', light: '#a9d2ff' },
+    purple: { main: '#a86bff', dark: '#7440c4', light: '#d7bcff' },
+    yellow: { main: '#ffc93c', dark: '#c79413', light: '#ffe6a3' },
+    green:  { main: '#48d18a', dark: '#2a9a60', light: '#b6f0d2' }
   };
-  var KEYS = ['red', 'blue', 'green', 'yellow', 'purple'];
+  var KEYS = ['red', 'blue', 'purple', 'yellow', 'green'];
 
-  var G = 4;                 // grid G x G
-  var BOX_CAP = 3;
+  var G = 4;
+  var BOX_CAP = 4;
   var PEN_MAX = 4;
 
-  var stacks = [];
-  var boxes = [];
-  var queue = [];
-  var pen = [];
-  var flyers = [];
+  var stacks = [], boxes = [], queue = [], pen = [], flyers = [];
   var s = 40, hb = 34, originY = 0;
-  var level = 1, totalBlocks = 0, removed = 0;
-  var state = 'menu';
-  var audioCtx = null, lastTap = 0;
-
-  var els = {
-    lvl: document.getElementById('lvl'),
-    count: document.getElementById('count'),
-    start: document.getElementById('start'),
-    end: document.getElementById('end'),
-    win: document.getElementById('win'),
-    endTitle: document.getElementById('endTitle'),
-    endMsg: document.getElementById('endMsg'),
-    winMsg: document.getElementById('winMsg')
-  };
+  var level = 1, totalBlocks = 0, removed = 0, state = 'menu';
+  var audioCtx = null, shake = 0;
 
   function resize(){
     DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -105,29 +97,24 @@
     cv.width = Math.floor(W * DPR); cv.height = Math.floor(H * DPR);
     cv.style.width = W + 'px'; cv.style.height = H + 'px';
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    s = Math.min((W - 40) / (G * 1.9), 48);
-    hb = s * 0.82;
+    s = Math.min((W - 46) / (G * 1.85), 46);
+    hb = s * 0.80;
     layout();
   }
   window.addEventListener('resize', resize);
   window.addEventListener('orientationchange', function(){ setTimeout(resize, 220); });
   if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
 
-  function layout(){
-    var top = originY - maxHeight() * hb;
-    var bottom = originY + (G - 1) * 2 * (s * 0.46) + hb;
-    var areaTop = 172, areaBottom = H - 150;
-    var center = (areaTop + areaBottom) / 2;
-    originY = center - ((bottom - top) / 2) - (originY - top) * 0 + 0;
-    // recompute properly:
-    var spanH = (G - 1) * 2 * (s * 0.46) + maxHeight() * hb;
-    originY = center + maxHeight() * hb / 2 - hb / 2 - (G - 1) * (s * 0.46);
-  }
-
   function maxHeight(){
     var m = 1;
     for (var i = 0; i < stacks.length; i++) m = Math.max(m, stacks[i].blocks.length);
     return m;
+  }
+
+  function layout(){
+    var areaTop = 190, areaBottom = H - 140;
+    var center = (areaTop + areaBottom) / 2;
+    originY = center + (maxHeight() * hb) / 2 - hb / 2 - (G - 1) * (s * 0.46);
   }
 
   function iso(i, j, k){
@@ -150,27 +137,27 @@
     } catch(e){}
   }
 
-  /* ---------------- level generation ---------------- */
+  /* ------------- level ------------- */
   function shapeHeight(i, j, kind){
     var c = (G - 1) / 2;
     var d = Math.max(Math.abs(i - c), Math.abs(j - c));
-    if (kind === 0) return Math.max(1, Math.round(3 - d));            // pyramide
-    if (kind === 1) return (i === 0 || j === 0 || i === G - 1 || j === G - 1) ? 1 : 3; // tour creuse
-    if (kind === 2) return 1 + ((i + j + level) % 3);                 // vagues
-    return Math.max(1, 3 - ((i * 2 + j * 3 + level) % 4) / 2 | 0);    // relief
+    if (kind === 0) return Math.max(1, Math.round(3 - d));
+    if (kind === 1) return (i === 0 || j === 0 || i === G - 1 || j === G - 1) ? 1 : 3;
+    if (kind === 2) return 1 + ((i + j + level) % 3);
+    return Math.max(1, 3 - (((i * 2 + j * 3 + level) % 4) / 2 | 0));
   }
 
   function buildLevel(){
     var kind = level % 4;
-    var colorsUsed = Math.min(3 + Math.floor((level - 1) / 2), 5);
-    var palette = KEYS.slice(0, colorsUsed);
+    var colorCount = Math.min(2 + Math.floor((level - 1) / 2), 4);
+    var palette = KEYS.slice(0, colorCount);
 
     stacks = [];
     for (var i = 0; i < G; i++){
       for (var j = 0; j < G; j++){
         var h = shapeHeight(i, j, kind);
         var blocks = [];
-        for (var b = 0; b < h; b++) blocks.push({ color: null });
+        for (var b = 0; b < h; b++) blocks.push({ color: null, tone: (i + j + b) % 3 });
         stacks.push({ i: i, j: j, blocks: blocks });
       }
     }
@@ -179,10 +166,8 @@
     for (var k = 0; k < stacks.length; k++) totalBlocks += stacks[k].blocks.length;
     removed = 0;
 
-    // canonical removal order: always a currently reachable top block
     var rem = stacks.map(function(st){ return st.blocks.length; });
-    var pos = 0;
-    var queueColors = [];
+    var pos = 0, queueColors = [];
     while (pos < totalBlocks){
       var avail = [];
       for (var q = 0; q < stacks.length; q++) if (rem[q] > 0) avail.push(q);
@@ -200,18 +185,13 @@
       { color: queue.shift(), screws: 0, busy: false },
       { color: queue.shift(), screws: 0, busy: false }
     ];
-    pen = [];
-    flyers = [];
-    els.lvl.textContent = String(level);
-    updateCount();
+    pen = []; flyers = []; shake = 0;
+    document.getElementById('win').classList.add('hidden');
+    document.getElementById('end').classList.add('hidden');
     layout();
   }
 
-  function updateCount(){
-    els.count.textContent = removed + '/' + totalBlocks;
-  }
-
-  /* ---------------- rule engine ---------------- */
+  /* ------------- rules ------------- */
   function boxFor(color){
     for (var i = 0; i < boxes.length; i++){
       if (boxes[i].color === color && boxes[i].screws < BOX_CAP && !boxes[i].busy) return boxes[i];
@@ -236,48 +216,37 @@
   function completeBox(b){
     if (b.busy) return;
     b.busy = true;
-    beep(760, 0.12, 0.05);
+    beep(780, 0.12, 0.05);
     setTimeout(function(){
       b.color = queue.length ? queue.shift() : null;
       b.screws = 0;
       b.busy = false;
       settle();
-      drawStatic = true;
     }, 420);
   }
 
-  function tapScrew(stack){
-    if (state !== 'play') return;
-    if (!stack.blocks.length) return;
-    var block = stack.blocks[stack.blocks.length - 1];
+  function tapScrew(st){
+    if (state !== 'play' || !st.blocks.length) return;
+    var block = st.blocks[st.blocks.length - 1];
     var color = block.color;
-    var fromPt = iso(stack.i, stack.j, stack.blocks.length - 1);
-
+    var from = iso(st.i, st.j, st.blocks.length - 1);
     var box = boxFor(color);
+
     if (box){
-      stack.blocks.pop();
-      box.screws++;
-      removed++;
-      updateCount();
-      flyers.push({ x: fromPt.x, y: fromPt.y, tx: boxX(boxes.indexOf(box)), ty: 118, color: color, t: 0 });
-      beep(520 + box.screws * 60, 0.07, 0.04);
+      st.blocks.pop(); box.screws++; removed++;
+      flyers.push({ x: from.x, y: from.y, tx: boxCenter(boxes.indexOf(box)).x, ty: boxCenter(boxes.indexOf(box)).y, color: color, t: 0 });
+      beep(520 + box.screws * 55, 0.07, 0.04);
       if (box.screws >= BOX_CAP) completeBox(box);
       checkWin();
       return;
     }
-
     if (pen.length < PEN_MAX){
-      stack.blocks.pop();
-      removed++;
-      pen.push(color);
-      updateCount();
-      flyers.push({ x: fromPt.x, y: fromPt.y, tx: penX(pen.length - 1), ty: penY(), color: color, t: 0 });
+      st.blocks.pop(); removed++; pen.push(color);
+      flyers.push({ x: from.x, y: from.y, tx: penX(pen.length - 1), ty: penY(), color: color, t: 0 });
       beep(300, 0.08, 0.035);
       checkWin();
       return;
     }
-
-    // no room anywhere
     lose();
   }
 
@@ -286,30 +255,27 @@
       state = 'done';
       beep(880, 0.18, 0.06);
       setTimeout(function(){
-        els.winMsg.textContent = 'Niveau ' + level + ' terminé';
-        els.win.classList.remove('hidden');
+        document.getElementById('winMsg').textContent = 'Niveau ' + level + ' terminé';
+        document.getElementById('win').classList.remove('hidden');
       }, 500);
     }
   }
 
   function lose(){
     state = 'lost';
+    shake = 12;
     beep(120, 0.4, 0.07);
-    els.endTitle.textContent = 'Bac plein';
-    els.endMsg.textContent = 'Les 4 places du bac sont prises et aucune boîte ne prend cette couleur.';
-    els.end.classList.remove('hidden');
+    document.getElementById('end').classList.remove('hidden');
   }
 
-  /* ---------------- geometry for UI ---------------- */
-  function boxW(){ return (W - 36) / 2; }
-  function boxX(idx){ return 12 + idx * (boxW() + 12) + boxW() / 2; }
-  function boxY(){ return 118; }
+  /* ------------- ui geometry ------------- */
+  function boxSize(){ return Math.max(56, Math.min(78, (W - 210) / 2)); }
+  function boxX(i){ return W - 12 - boxSize() / 2 - (1 - i) * (boxSize() + 10); }
+  function boxCenter(i){ return { x: boxX(i), y: 92 }; }
   function penY(){ return H - 96; }
-  function penX(idx){ return W / 2 + (idx - (PEN_MAX - 1) / 2) * Math.min(56, (W - 40) / PEN_MAX); }
+  function penX(i){ return W / 2 + (i - (PEN_MAX - 1) / 2) * 54; }
 
-  /* ---------------- drawing ---------------- */
-  var drawStatic = false;
-
+  /* ------------- drawing ------------- */
   function rrect(x, y, w, h, r){
     r = Math.min(r, w / 2, h / 2);
     ctx.beginPath();
@@ -323,197 +289,263 @@
 
   function diamond(x, y, hw, hh){
     ctx.beginPath();
-    ctx.moveTo(x, y - hh);
-    ctx.lineTo(x + hw, y);
-    ctx.lineTo(x, y + hh);
-    ctx.lineTo(x - hw, y);
+    ctx.moveTo(x, y - hh); ctx.lineTo(x + hw, y); ctx.lineTo(x, y + hh); ctx.lineTo(x - hw, y);
     ctx.closePath();
   }
 
-  function drawScrew(x, y, r, colorKey, alpha){
-    var c = COLORS[colorKey] || COLORS.blue;
+  function drawScrew(x, y, r, key, alpha){
+    var c = COLORS[key] || COLORS.blue;
     ctx.globalAlpha = alpha == null ? 1 : alpha;
-    var g = ctx.createRadialGradient(x - r * .3, y - r * .35, r * .2, x, y, r);
+    ctx.fillStyle = 'rgba(20,35,50,.20)';
+    ctx.beginPath(); ctx.arc(x, y + r * .18, r, 0, Math.PI * 2); ctx.fill();
+    var g = ctx.createRadialGradient(x - r * .35, y - r * .4, r * .15, x, y, r);
     g.addColorStop(0, '#ffffff');
-    g.addColorStop(.35, c.main);
+    g.addColorStop(.4, c.main);
     g.addColorStop(1, c.dark);
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = 'rgba(0,0,0,.35)';
-    ctx.lineWidth = Math.max(1, r * .16);
+    ctx.strokeStyle = 'rgba(255,255,255,.65)';
+    ctx.lineWidth = Math.max(1, r * .18);
     ctx.beginPath();
-    ctx.moveTo(x - r * .45, y - r * .15);
-    ctx.lineTo(x + r * .45, y - r * .15);
-    ctx.moveTo(x - r * .1, y - r * .45);
-    ctx.lineTo(x - r * .1, y + r * .45);
+    ctx.moveTo(x - r * .42, y - r * .12);
+    ctx.lineTo(x + r * .42, y - r * .12);
+    ctx.moveTo(x - r * .12, y - r * .42);
+    ctx.lineTo(x - r * .12, y + r * .42);
     ctx.stroke();
     ctx.globalAlpha = 1;
   }
 
-  function drawBlock(x, y, hw, hh, height, hue){
-    var top = hue.top, left = hue.left, right = hue.right;
-    // left face
-    ctx.fillStyle = left;
+  var BODY = [
+    { top: '#7ed957', left: '#3f9c2b', right: '#5cbb3c' },
+    { top: '#8ee86a', left: '#48a832', right: '#68c845' },
+    { top: '#6fcc4c', left: '#378a26', right: '#54ae36' }
+  ];
+
+  function drawBlock(x, y, hw, hh, height, pal){
+    ctx.fillStyle = pal.left;
     ctx.beginPath();
-    ctx.moveTo(x - hw, y);
-    ctx.lineTo(x, y + hh);
-    ctx.lineTo(x, y + hh + height);
-    ctx.lineTo(x - hw, y + height);
-    ctx.closePath();
-    ctx.fill();
-    // right face
-    ctx.fillStyle = right;
+    ctx.moveTo(x - hw, y); ctx.lineTo(x, y + hh); ctx.lineTo(x, y + hh + height); ctx.lineTo(x - hw, y + height);
+    ctx.closePath(); ctx.fill();
+
+    ctx.fillStyle = pal.right;
     ctx.beginPath();
-    ctx.moveTo(x + hw, y);
-    ctx.lineTo(x, y + hh);
-    ctx.lineTo(x, y + hh + height);
-    ctx.lineTo(x + hw, y + height);
-    ctx.closePath();
-    ctx.fill();
-    // top face
-    ctx.fillStyle = top;
-    diamond(x, y, hw, hh);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(0,0,0,.18)';
+    ctx.moveTo(x + hw, y); ctx.lineTo(x, y + hh); ctx.lineTo(x, y + hh + height); ctx.lineTo(x + hw, y + height);
+    ctx.closePath(); ctx.fill();
+
+    ctx.fillStyle = pal.top;
+    diamond(x, y, hw, hh); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.35)';
     ctx.lineWidth = 1;
     ctx.stroke();
+  }
+
+  function drawBase(){
+    var hw = s * 0.92, hh = s * 0.46;
+    var cx = W / 2, cy = originY + (G - 1) * (s * 0.46);
+    var pad = 0.55;
+
+    ctx.fillStyle = 'rgba(40,70,45,.10)';
+    diamond(cx + 8, cy + 16, hw * (G + pad), hh * (G + pad));
+    ctx.fill();
+
+    ctx.fillStyle = '#4e9b33';
+    ctx.beginPath();
+    ctx.moveTo(cx - hw * (G + pad), cy);
+    ctx.lineTo(cx, cy + hh * (G + pad));
+    ctx.lineTo(cx, cy + hh * (G + pad) + 18);
+    ctx.lineTo(cx - hw * (G + pad), cy + 18);
+    ctx.closePath(); ctx.fill();
+
+    ctx.fillStyle = '#69bd45';
+    ctx.beginPath();
+    ctx.moveTo(cx + hw * (G + pad), cy);
+    ctx.lineTo(cx, cy + hh * (G + pad));
+    ctx.lineTo(cx, cy + hh * (G + pad) + 18);
+    ctx.lineTo(cx + hw * (G + pad), cy + 18);
+    ctx.closePath(); ctx.fill();
+
+    var g = ctx.createLinearGradient(cx, cy - hh * (G + pad), cx, cy + hh * (G + pad));
+    g.addColorStop(0, '#8fd867');
+    g.addColorStop(1, '#6ec247');
+    ctx.fillStyle = g;
+    diamond(cx, cy, hw * (G + pad), hh * (G + pad)); ctx.fill();
+  }
+
+  function drawBanner(){
+    var left = totalBlocks - removed;
+    ctx.save();
+    ctx.translate(16, 44);
+    ctx.rotate(-0.13);
+
+    ctx.fillStyle = 'rgba(20,40,60,.16)';
+    rrect(3, 6, 132, 64, 16); ctx.fill();
+
+    var g = ctx.createLinearGradient(0, 0, 0, 64);
+    g.addColorStop(0, '#ff9d3c');
+    g.addColorStop(1, '#f07214');
+    ctx.fillStyle = g;
+    rrect(0, 0, 132, 64, 16); ctx.fill();
+
+    ctx.fillStyle = '#fff';
+    ctx.font = '900 20px -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('Encore ' + left, 66, 24);
+    ctx.font = '700 11.5px -apple-system, sans-serif';
+    ctx.fillText('ce niveau', 66, 46);
+    ctx.restore();
+
+    // plus button
+    ctx.fillStyle = 'rgba(255,255,255,.95)';
+    ctx.beginPath(); ctx.arc(152, 42, 14, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#f07214'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(146, 42); ctx.lineTo(158, 42);
+    ctx.moveTo(152, 36); ctx.lineTo(152, 48);
+    ctx.stroke();
+  }
+
+  function drawBoxes(){
+    var size = boxSize();
+    for (var i = 0; i < boxes.length; i++){
+      var b = boxes[i];
+      var cx = boxX(i), cy = 92;
+      var col = b.color ? COLORS[b.color] : null;
+      var x = cx - size / 2, y = cy - size / 2;
+
+      ctx.fillStyle = 'rgba(30,55,80,.14)';
+      rrect(x + 2, y + 7, size, size, 22); ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      rrect(x, y, size, size, 22); ctx.fill();
+
+      ctx.strokeStyle = col ? col.main : '#d5dee8';
+      ctx.lineWidth = 4;
+      rrect(x, y, size, size, 22); ctx.stroke();
+
+      var off = size * 0.19, r = size * 0.125;
+      for (var k = 0; k < 4; k++){
+        var hx = cx + (k % 2 === 0 ? -off : off);
+        var hy = cy + (k < 2 ? -off : off);
+        ctx.beginPath(); ctx.arc(hx, hy, r, 0, Math.PI * 2);
+        ctx.fillStyle = '#eef3f8'; ctx.fill();
+        ctx.strokeStyle = 'rgba(40,70,100,.18)'; ctx.lineWidth = 0.5; ctx.stroke();
+        if (k < b.screws && b.color) drawScrew(hx, hy, r * 0.82, b.color, 1);
+      }
+    }
+  }
+
+  function drawPen(){
+    var w = 232, h = 58, x = 12, y = H - 148;
+    ctx.fillStyle = 'rgba(30,55,80,.10)';
+    rrect(x + 2, y + 6, w, h, 18); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.92)';
+    rrect(x, y, w, h, 18); ctx.fill();
+    ctx.strokeStyle = pen.length >= PEN_MAX ? '#ff5a5a' : '#d5dee8';
+    ctx.lineWidth = 3;
+    rrect(x, y, w, h, 18); ctx.stroke();
+
+    ctx.fillStyle = '#7b8b9d';
+    ctx.font = '800 10px -apple-system, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('BAC ' + pen.length + '/' + PEN_MAX, x + 14, y + 13);
+
+    for (var k = 0; k < PEN_MAX; k++){
+      var cx = x + 38 + k * 42, cy = y + 35;
+      ctx.beginPath(); ctx.arc(cx, cy, 15, 0, Math.PI * 2);
+      ctx.fillStyle = '#eef3f8'; ctx.fill();
+      ctx.strokeStyle = 'rgba(40,70,100,.16)'; ctx.lineWidth = 1; ctx.stroke();
+      if (k < pen.length) drawScrew(cx, cy, 12, pen[k], 1);
+    }
+  }
+
+  function drawEyes(){
+    // decorative eyes on the front-most stack (crocodile feel)
+    if (!stacks.length) return;
+    var st = null, best = -1;
+    for (var i = 0; i < stacks.length; i++){
+      var cand = stacks[i];
+      if (cand.i + cand.j > best && cand.blocks.length > 1){
+        best = cand.i + cand.j; st = cand;
+      }
+    }
+    if (!st) return;
+    var p = iso(st.i, st.j, st.blocks.length - 1);
+    var r = s * 0.17;
+    var dx = s * 0.30;
+    for (var k = 0; k < 2; k++){
+      var ex = p.x + (k === 0 ? -dx : dx), ey = p.y + s * 0.02;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(ex, ey, r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(30,60,30,.25)'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = '#20301f';
+      ctx.beginPath(); ctx.arc(ex, ey, r * 0.45, 0, Math.PI * 2); ctx.fill();
+    }
   }
 
   function draw(){
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 
-    var g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#16233d');
-    g.addColorStop(.55, '#0e1728');
-    g.addColorStop(1, '#070c15');
-    ctx.fillStyle = g;
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#f6f9fc');
+    bg.addColorStop(.55, '#e9eff5');
+    bg.addColorStop(1, '#dfe7ef');
+    ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    // soft floor
-    var fg = ctx.createRadialGradient(W / 2, originY + 120, 20, W / 2, originY + 120, W * .75);
-    fg.addColorStop(0, 'rgba(74,168,255,.13)');
-    fg.addColorStop(1, 'rgba(74,168,255,0)');
-    ctx.fillStyle = fg;
+    var glow = ctx.createRadialGradient(W / 2, H * .45, 20, W / 2, H * .45, W * .9);
+    glow.addColorStop(0, 'rgba(255,255,255,.9)');
+    glow.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = glow;
     ctx.fillRect(0, 0, W, H);
 
+    drawBanner();
     drawBoxes();
-    drawPen();
 
-    // stacks sorted back to front
+    ctx.save();
+    if (shake > 0){ ctx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake); shake = Math.max(0, shake - 0.9); }
+
+    drawBase();
+
     var order = stacks.slice().sort(function(a, b){ return (a.i + a.j) - (b.i + b.j); });
     for (var n = 0; n < order.length; n++){
       var st = order[n];
       var hgt = st.blocks.length;
       for (var k = 0; k < hgt; k++){
         var p = iso(st.i, st.j, k);
-        var isTop = (k === hgt - 1);
-        var shade = 0.86 + 0.14 * (k / Math.max(1, hgt));
-        var base = { top: shadeColor('#dfe6f2', shade), left: shadeColor('#9fadc4', shade), right: shadeColor('#c3cede', shade) };
-        drawBlock(p.x, p.y, s * 0.92, s * 0.46, hb, base);
-        if (isTop){
-          drawScrew(p.x, p.y, s * 0.26, st.blocks[k].color, 1);
+        var pal = BODY[st.blocks[k].tone % BODY.length];
+        drawBlock(p.x, p.y, s * 0.92, s * 0.46, hb, pal);
+        if (k === hgt - 1 && st.blocks[k].color){
+          drawScrew(p.x, p.y, s * 0.24, st.blocks[k].color, 1);
         }
       }
     }
+    ctx.restore();
 
-    // flyers
+    drawPen();
+
     for (var f = flyers.length - 1; f >= 0; f--){
       var fl = flyers[f];
-      fl.t += 0.06;
+      fl.t += 0.055;
       if (fl.t >= 1){ flyers.splice(f, 1); continue; }
       var e = 1 - Math.pow(1 - fl.t, 2);
       var fx = fl.x + (fl.tx - fl.x) * e;
-      var fy = fl.y + (fl.ty - fl.y) * e - Math.sin(e * Math.PI) * 40;
-      drawScrew(fx, fy, s * 0.24, fl.color, 1 - Math.max(0, fl.t - 0.75) * 4);
+      var fy = fl.y + (fl.ty - fl.y) * e - Math.sin(e * Math.PI) * 46;
+      drawScrew(fx, fy, s * 0.22, fl.color, 1 - Math.max(0, fl.t - 0.8) * 5);
     }
   }
 
-  function shadeColor(hex, f){
-    var r = parseInt(hex.slice(1, 3), 16), g2 = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
-    r = Math.min(255, Math.round(r * f)); g2 = Math.min(255, Math.round(g2 * f)); b = Math.min(255, Math.round(b * f));
-    return 'rgb(' + r + ',' + g2 + ',' + b + ')';
-  }
-
-  function drawBoxes(){
-    for (var i = 0; i < boxes.length; i++){
-      var b = boxes[i];
-      var w = boxW(), x = 12 + i * (w + 12), y = boxY() - 26;
-      var col = b.color ? COLORS[b.color] : null;
-
-      ctx.fillStyle = 'rgba(10,18,32,.8)';
-      rrect(x, y, w, 72, 16); ctx.fill();
-      ctx.strokeStyle = col ? col.main : 'rgba(255,255,255,.15)';
-      ctx.lineWidth = 2;
-      rrect(x, y, w, 72, 16); ctx.stroke();
-
-      // color tab
-      if (col){
-        ctx.fillStyle = col.main;
-        rrect(x + 10, y + 10, 6, 52, 3); ctx.fill();
-      }
-
-      // slots
-      var cx0 = x + w / 2 - 26;
-      for (var k = 0; k < BOX_CAP; k++){
-        var cx = cx0 + k * 26, cy = y + 36;
-        ctx.beginPath();
-        ctx.arc(cx, cy, 10, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255,255,255,.06)';
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,.16)';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-        if (k < b.screws) drawScrew(cx, cy, 8, b.color, 1);
-      }
-      ctx.fillStyle = 'rgba(255,255,255,.4)';
-      ctx.font = '700 9px -apple-system, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'alphabetic';
-      ctx.fillText('BOÎTE ' + (i + 1), x + 14, y + 66);
-    }
-  }
-
-  function drawPen(){
-    var y = penY() - 34;
-    ctx.fillStyle = 'rgba(10,18,32,.6)';
-    rrect(W / 2 - 130, y, 260, 68, 16); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.12)';
-    ctx.lineWidth = 1.5;
-    rrect(W / 2 - 130, y, 260, 68, 16); ctx.stroke();
-
-    ctx.fillStyle = 'rgba(255,255,255,.42)';
-    ctx.font = '700 9px -apple-system, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'alphabetic';
-    ctx.fillText('BAC ' + pen.length + '/' + PEN_MAX, W / 2, y + 14);
-
-    for (var k = 0; k < PEN_MAX; k++){
-      var cx = penX(k), cy = y + 42;
-      ctx.beginPath();
-      ctx.arc(cx, cy, 13, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,255,255,.05)';
-      ctx.fill();
-      ctx.strokeStyle = pen.length >= PEN_MAX ? 'rgba(255,93,93,.6)' : 'rgba(255,255,255,.16)';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      if (k < pen.length) drawScrew(cx, cy, 10, pen[k], 1);
-    }
-  }
-
-  /* ---------------- input ---------------- */
+  /* ------------- input ------------- */
   function hitTest(px, py){
-    var best = null, bestD = 1e9;
+    var best = null, bestD = 9;
     for (var n = 0; n < stacks.length; n++){
       var st = stacks[n];
       if (!st.blocks.length) continue;
       var p = iso(st.i, st.j, st.blocks.length - 1);
-      var hw = s * 0.92, hh = s * 0.46;
-      var dx = Math.abs(px - p.x) / hw;
-      var dy = Math.abs(py - p.y) / hh;
-      if (dx + dy <= 1){
-        var d = dx + dy;
-        if (d < bestD){ bestD = d; best = st; }
-      }
+      var dx = Math.abs(px - p.x) / (s * 0.92);
+      var dy = Math.abs(py - p.y) / (s * 0.46);
+      if (dx + dy <= 1 && dx + dy < bestD){ bestD = dx + dy; best = st; }
     }
     return best;
   }
@@ -522,34 +554,36 @@
     if (state !== 'play') return;
     var t = (e.changedTouches && e.changedTouches[0]) || e;
     var r = cv.getBoundingClientRect();
-    var x = (t.clientX || 0) - r.left;
-    var y = (t.clientY || 0) - r.top;
-    var st = hitTest(x, y);
+    var st = hitTest((t.clientX || 0) - r.left, (t.clientY || 0) - r.top);
     if (st) tapScrew(st);
   }
-
   cv.addEventListener('touchend', function(e){ e.preventDefault(); onTap(e); }, { passive: false });
   cv.addEventListener('mousedown', function(e){ onTap(e); });
 
-  /* ---------------- flow ---------------- */
-  function startLevel(){
-    els.start.classList.add('hidden');
-    els.end.classList.add('hidden');
-    els.win.classList.add('hidden');
-    state = 'play';
-    buildLevel();
+  /* ------------- flow ------------- */
+  function hideAll(){
+    document.getElementById('start').classList.add('hidden');
+    document.getElementById('end').classList.add('hidden');
+    document.getElementById('win').classList.add('hidden');
   }
 
-  document.getElementById('playBtn').addEventListener('click', startLevel);
+  function startLevel(lvl){
+    if (lvl) level = lvl;
+    hideAll();
+    buildLevel();
+    state = 'play';
+  }
+
+  document.getElementById('playBtn').addEventListener('click', function(){ startLevel(1); });
   document.getElementById('againBtn').addEventListener('click', function(){ startLevel(); });
   document.getElementById('nextBtn').addEventListener('click', function(){ level++; startLevel(); });
+  document.getElementById('playNow').addEventListener('click', function(){
+    if (state === 'menu') startLevel(1);
+    else { level++; startLevel(); }
+  });
 
-  function loop(){
-    draw();
-    requestAnimationFrame(loop);
-  }
+  function loop(){ draw(); requestAnimationFrame(loop); }
 
-  // initial
   level = 1;
   buildLevel();
   state = 'menu';
